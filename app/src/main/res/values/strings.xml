@@ -3,4 +3,8 @@
     <string name="app_name">Easy Read</string>
     <string name="lookup_label">Look up</string>
     <string name="reader_tile">Panel Reader</string>
+    <string name="widget_streak_label">Streak</string>
+    <string name="widget_streak_desc">Your streak, today\'s goal and your guide.</string>
+    <string name="widget_word_label">Word of the day</string>
+    <string name="widget_word_desc">A new word and its meaning every day. Tap to open it.</string>
 </resources>

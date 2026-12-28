@@ -9,6 +9,10 @@ import com.omniscientreader.data.progress.ProgressRepository
 import com.omniscientreader.data.shop.ShopRepository
 import com.omniscientreader.data.dictionary.SqliteDictionary
 import com.omniscientreader.data.settings.SettingsRepository
+import com.omniscientreader.widget.Widgets
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
 
 /**
  * Tiny hand-rolled dependency container. Hilt from the plan is deliberately skipped for now:
@@ -37,5 +41,9 @@ class EasyReadApp : Application() {
             getDatabasePath("dictionary-v1.db").delete()      // the old starter dictionary
             runCatching { dictionarySource.warmUp() }
         }.start()
+        // Keep the home screen widgets in step with the data: a saved word, a new streak, a changed guide or goal.
+        scope.launch(Dispatchers.IO) {
+            combine(db.words().observeTotal(), db.streak().observe(), settings.settings) { _, _, _ -> }.collect { Widgets.updateAll(this@EasyReadApp) }
+        }
     }
 }

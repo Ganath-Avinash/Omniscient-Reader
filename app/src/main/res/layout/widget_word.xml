@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="horizontal" android:gravity="center_vertical" android:padding="14dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WORD OF THE DAY"
+            android:textColor="@color/widget_accent_text" android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.08" android:maxLines="1" />
+        <TextView android:id="@+id/word" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/widget_ink" android:textSize="30sp" android:textStyle="bold|italic" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/pos" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/widget_soft" android:textSize="13sp" android:textStyle="italic" android:maxLines="1" />
+        <TextView android:id="@+id/meaning" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp"
+            android:textColor="@color/widget_ink" android:textSize="15sp" android:maxLines="3" android:ellipsize="end" />
+    </LinearLayout>
+    <ImageView android:id="@+id/guide" android:layout_width="56dp" android:layout_height="56dp" android:layout_marginStart="12dp" android:scaleType="fitCenter" />
+</LinearLayout>
