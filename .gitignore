@@ -1,5 +1,23 @@
 .gradle/
+.kotlin/
 build/
 local.properties
 .idea/
 *.iml
+
+# Other people's art, for local testing only. Never commit it: this history may be public.
+/src/panels/
+/src/ref/
+/app/src/debug/assets/panels/
+/tools/make_panel_tests.py
+/src/easyread_red_avatars/Dokja.jpg
+/src/easyread_red_avatars/Han sooyoung.jpg
+/design/crop-dokja.png
+/design/crop-han.png
+
+# Signing keys and built apps
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab

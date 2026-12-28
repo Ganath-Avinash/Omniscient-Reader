@@ -44,7 +44,9 @@ class ReadingTestActivity : ComponentActivity() {
             AppTheme(s.theme, s.accent, s.textScale, s.reducedMotion) {
                 var progress by remember { mutableStateOf("Starting") }
                 var report by remember { mutableStateOf<String?>(null) }
-                LaunchedEffect(Unit) { report = runCatching { run(app) { progress = it } }.getOrElse { "The test stopped: $it" } }
+                LaunchedEffect(Unit) { report = runCatching { run(app) { progress = it } }.getOrElse {
+                    if (it is java.io.FileNotFoundException) "The sample panels are not in this copy of the project, so there is nothing to test." else "The test stopped: $it"
+                } }
                 HalftoneBackground {
                     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).systemBarsPadding().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         BackButton { finish() }
