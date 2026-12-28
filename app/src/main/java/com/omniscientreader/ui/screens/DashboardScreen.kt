@@ -45,7 +45,7 @@ import java.time.LocalDate
 
 /** Home: today's progress ring with your buddy, this week's bars, and the latest saved words (ref 4). */
 @Composable
-fun DashboardScreen(app: EasyReadApp, settings: AppSettings, onSettings: (AppSettings) -> Unit = {}, onOpenLevels: () -> Unit = {}, onOpenShop: () -> Unit = {}, onOpenReader: () -> Unit = {}) {
+fun DashboardScreen(app: EasyReadApp, settings: AppSettings, onSettings: (AppSettings) -> Unit = {}, onOpenLevels: () -> Unit = {}, onOpenShop: () -> Unit = {}, onOpenReader: () -> Unit = {}, onOpenSearch: () -> Unit = {}) {
     val wordTotal by app.db.words().observeTotal().collectAsState(0)
     val wallet by app.db.wallet().observe().collectAsState(null)
     val scope = rememberCoroutineScope()
@@ -82,6 +82,8 @@ fun DashboardScreen(app: EasyReadApp, settings: AppSettings, onSettings: (AppSet
                     Text("${streak.freezes}", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1A1A1A))
                 }
             }
+
+            SearchEntry(onOpenSearch)
 
             PanelCard(Modifier.fillMaxWidth(), shadow = Ink.Accent) {
                 Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {

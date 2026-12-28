@@ -27,6 +27,7 @@ data class AppSettings(
     val bubbleOpacity: Float = 0.6f,        // how visible the bubble is when idle
     val bubbleOnRight: Boolean = true,      // also changes when the bubble is dragged to the other edge
     val onboarded: Boolean = false,     // true once the reader has picked a buddy and a goal
+    val recentSearches: List<String> = emptyList(),   // newest first; changed only by addRecentSearch / clearRecentSearches
 )
 
 private val Context.dataStore by preferencesDataStore(name = "settings")
@@ -49,6 +50,7 @@ class SettingsRepository(private val context: Context) {
         val bubbleOpacity = floatPreferencesKey("bubble_opacity")
         val bubbleOnRight = booleanPreferencesKey("bubble_on_right")
         val milestonesSeen = stringSetPreferencesKey("milestones_seen")
+        val recentSearches = stringPreferencesKey("recent_searches")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -68,6 +70,7 @@ class SettingsRepository(private val context: Context) {
             bubbleOpacity = p[K.bubbleOpacity] ?: 0.6f,
             bubbleOnRight = p[K.bubbleOnRight] ?: true,
             onboarded = p[K.onboarded] ?: false,
+            recentSearches = RecentSearches.parse(p[K.recentSearches]),
             paperStyle = p[K.paperStyle]?.let { runCatching { PaperStyle.valueOf(it) }.getOrNull() } ?: PaperStyle.CLASSIC,
         )
     }
@@ -92,6 +95,12 @@ class SettingsRepository(private val context: Context) {
             p[K.bubbleOnRight] = s.bubbleOnRight
         }
     }
+
+    /** Recent searches have their own writers (not [update]) so a screen holding an older copy of the settings can never wipe them. */
+    suspend fun addRecentSearch(word: String) {
+        context.dataStore.edit { p -> p[K.recentSearches] = RecentSearches.serialize(RecentSearches.add(RecentSearches.parse(p[K.recentSearches]), word)) }
+    }
+    suspend fun clearRecentSearches() { context.dataStore.edit { it.remove(K.recentSearches) } }
 
     /** Only touches one value, so the bubble can never overwrite a setting changed in the app at the same time. */
     suspend fun setBubbleSide(right: Boolean) { context.dataStore.edit { it[K.bubbleOnRight] = right } }

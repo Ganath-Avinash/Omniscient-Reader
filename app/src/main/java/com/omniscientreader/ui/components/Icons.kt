@@ -21,7 +21,7 @@ import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 
-enum class IconKind { Home, Book, Flame, Gear, Snowflake, Speaker, Check, ChevronRight, ChevronLeft, Sparkle, Bag, Coin, Lock, Star }
+enum class IconKind { Home, Book, Flame, Gear, Snowflake, Speaker, Check, ChevronRight, ChevronLeft, Sparkle, Bag, Coin, Lock, Star, Search, Close }
 
 /**
  * Hand-drawn style icons, all on a 24x24 grid with round, outlined strokes to match the manga panels.
@@ -134,6 +134,15 @@ private fun DrawScope.drawIcon(kind: IconKind, tint: Color, fill: Color) {
             }
             drawPath(star, fill)
             drawPath(star, tint, style = Round)
+        }
+        IconKind.Search -> {
+            drawCircle(fill.copy(alpha = 0.35f), 6.5f, Offset(10.5f, 10.5f))
+            drawCircle(tint, 6.5f, Offset(10.5f, 10.5f), style = Round)
+            line(tint, 15.5f, 15.5f, 21f, 21f, 2.6f)
+        }
+        IconKind.Close -> {
+            line(tint, 6f, 6f, 18f, 18f, 2.6f)
+            line(tint, 18f, 6f, 6f, 18f, 2.6f)
         }
         IconKind.Sparkle -> {
             val star = Path().apply {

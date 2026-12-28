@@ -28,6 +28,7 @@ import com.omniscientreader.data.availableCharacters
 import com.omniscientreader.data.settings.AppSettings
 import com.omniscientreader.ui.components.*
 import com.omniscientreader.ui.theme.Ink
+import com.omniscientreader.widget.SearchWidgetProvider
 import com.omniscientreader.widget.StreakWidgetProvider
 import com.omniscientreader.widget.WordWidgetProvider
 import com.omniscientreader.widget.Widgets
@@ -130,7 +131,7 @@ fun SettingsScreen(
             PanelCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp)) {
                     Text("Home screen widgets", fontSize = 20.sp, fontWeight = FontWeight.Black, modifier = Modifier.semantics { heading() })
-                    Text("Your streak and a new word each day, right on your home screen", fontSize = 15.sp)
+                    Text("Your streak, a new word each day, and a search box, right on your home screen", fontSize = 15.sp)
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { pin(StreakWidgetProvider::class.java) }, verticalAlignment = Alignment.CenterVertically) {
                         Text("Add the Streak widget", fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
@@ -138,6 +139,10 @@ fun SettingsScreen(
                     }
                     Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { pin(WordWidgetProvider::class.java) }, verticalAlignment = Alignment.CenterVertically) {
                         Text("Add the Word of the day widget", fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        AppIcon(IconKind.ChevronRight, size = 22.dp)
+                    }
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { pin(SearchWidgetProvider::class.java) }, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Add the Search widget", fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                         AppIcon(IconKind.ChevronRight, size = 22.dp)
                     }
                 }

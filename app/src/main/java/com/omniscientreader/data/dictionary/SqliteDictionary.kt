@@ -35,5 +35,17 @@ class SqliteDictionary(private val context: Context) : DictionarySource {
             if (c.moveToFirst()) DictEntry(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getInt(4)) else null
         }
 
+    override fun entries(lemma: String): List<DictEntry> =
+        db.rawQuery("SELECT lemma, pos, meaning, example, freq FROM entry WHERE lemma = ? ORDER BY rowid", arrayOf(lemma)).use { c ->
+            buildList { while (c.moveToNext()) add(DictEntry(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getInt(4))) }
+        }
+
+    // A range on the lemma index (not LIKE), so a single letter is still instant. Common words come first.
+    override fun suggest(prefix: String, limit: Int): List<String> =
+        db.rawQuery(
+            "SELECT lemma FROM entry WHERE lemma >= ? AND lemma < ? GROUP BY lemma ORDER BY MAX(freq) DESC, lemma LIMIT ?",
+            arrayOf(prefix, prefix + '\uffff', limit.toString()),
+        ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+
     private companion object { const val ASSET_VERSION = 2 }
 }
