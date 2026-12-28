@@ -61,6 +61,16 @@ object Widgets {
         }
     }
 
+    /**
+     * Asks the launcher to place a widget (Android shows its own "Add to home screen" prompt).
+     * Returns false when this launcher cannot do that, so the caller can say where to find the widget by hand.
+     */
+    fun requestPin(context: Context, provider: Class<out BaseWidgetProvider>): Boolean {
+        val manager = AppWidgetManager.getInstance(context)
+        if (!manager.isRequestPinAppWidgetSupported) return false
+        return manager.requestPinAppWidget(ComponentName(context, provider), null, null)
+    }
+
     private fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(
         context, 1, Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN, "home").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
