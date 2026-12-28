@@ -57,7 +57,7 @@ class PanelTextReader(inDictionary: (String) -> Boolean) {
         try {
             val text = recognise(picture)
             val lines = text.textBlocks.sortedWith(compareBy({ it.boundingBox?.top ?: 0 }, { it.boundingBox?.left ?: 0 })).flatMap { it.lines }
-            return cleaner.clean(lines.map { line -> line.elements.map { RawWord(it.text, toFrame(it.boundingBox, region, scale)) } })
+            return cleaner.clean(TextRows.join(lines.map { line -> line.elements.map { RawWord(it.text, toFrame(it.boundingBox, region, scale)) } }))
         } finally { picture.recycle() }
     }
 
