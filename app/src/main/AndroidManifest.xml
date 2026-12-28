@@ -46,6 +46,15 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+        <!-- Home screen widgets: Streak, and Word of the day -->
+        <receiver android:name=".widget.StreakWidgetProvider" android:exported="true" android:label="@string/widget_streak_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_streak" />
+        </receiver>
+        <receiver android:name=".widget.WordWidgetProvider" android:exported="true" android:label="@string/widget_word_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_word" />
+        </receiver>
         <service android:name=".reader.PanelReaderService" android:exported="false" android:foregroundServiceType="mediaProjection" />
         <activity
             android:name=".reader.CaptureConsentActivity"
