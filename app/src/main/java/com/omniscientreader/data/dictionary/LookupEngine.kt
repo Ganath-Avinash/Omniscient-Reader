@@ -7,6 +7,10 @@ data class DictEntry(val lemma: String, val partOfSpeech: String, val meaning: S
 interface DictionarySource {
     fun irregular(form: String): String?
     fun entry(lemma: String): DictEntry?
+    /** Every part of speech the word has, most common first. */
+    fun entries(lemma: String): List<DictEntry> = listOfNotNull(entry(lemma))
+    /** Words that start with [prefix], most common first. */
+    fun suggest(prefix: String, limit: Int): List<String> = emptyList()
 }
 
 sealed interface LookupResult {
@@ -26,6 +30,27 @@ class LookupEngine(private val source: DictionarySource) {
             .replace(Regex("^[^A-Za-z]+|[^A-Za-z]+$"), "")
             .replace(Regex("'s$", RegexOption.IGNORE_CASE), "")
             .lowercase()
+
+    /** The word's other parts of speech (a "run" that is also a noun), for the search screen. */
+    fun otherSenses(entry: DictEntry, limit: Int = 3): List<DictEntry> =
+        source.entries(entry.lemma).filter { it.partOfSpeech != entry.partOfSpeech }.distinctBy { it.partOfSpeech }.take(limit)
+
+    /** Words to offer while the reader is still typing. Empty until there is at least one letter. */
+    fun suggestions(typed: String, limit: Int = 6): List<String> {
+        val prefix = typed.trim().lowercase().replace(Regex("[^a-z'-]"), "")
+        return if (prefix.isEmpty()) emptyList() else source.suggest(prefix, limit)
+    }
+
+    /** For a word that was not found: real words that start the same way, trying shorter beginnings until some exist. */
+    fun didYouMean(word: String, limit: Int = 4): List<String> {
+        var n = word.length
+        while (n >= 2) {
+            val found = suggestions(word.take(n), limit).filter { it != word }
+            if (found.isNotEmpty()) return found
+            n--
+        }
+        return emptyList()
+    }
 
     fun lookup(raw: String): LookupResult {
         val trimmed = raw.trim()

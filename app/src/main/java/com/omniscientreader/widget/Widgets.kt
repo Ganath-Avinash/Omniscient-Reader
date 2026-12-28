@@ -22,9 +22,10 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
- * Two home screen widgets, both drawn from data already on the phone (no internet, no new permissions):
+ * Three home screen widgets, all drawn from data already on the phone (no internet, no new permissions):
  *  - Streak: the streak, today's goal and your guide, who changes with the situation. Tap opens the app.
  *  - Word of the day: a word and its meaning. Tap opens that word in the Look up popup.
+ *  - Search a word: a search box (the home screen cannot hold a real text field, so tapping it opens the Search screen with the keyboard up).
  * They are redrawn when the app's data changes (see EasyReadApp), when the system asks (every 30 minutes or so,
  * which also rolls them over to the new day), and when the phone restarts.
  */
@@ -47,6 +48,10 @@ class WordWidgetProvider : BaseWidgetProvider() {
     override suspend fun build(context: Context): RemoteViews = Widgets.word(context)
 }
 
+class SearchWidgetProvider : BaseWidgetProvider() {
+    override suspend fun build(context: Context): RemoteViews = Widgets.search(context)
+}
+
 object Widgets {
     /** Redraws every placed widget. Cheap when none are placed. */
     fun updateAll(context: Context) {
@@ -54,15 +59,31 @@ object Widgets {
         val manager = AppWidgetManager.getInstance(app)
         val streakIds = manager.getAppWidgetIds(ComponentName(app, StreakWidgetProvider::class.java))
         val wordIds = manager.getAppWidgetIds(ComponentName(app, WordWidgetProvider::class.java))
-        if (streakIds.isEmpty() && wordIds.isEmpty()) return
+        val searchIds = manager.getAppWidgetIds(ComponentName(app, SearchWidgetProvider::class.java))
+        if (streakIds.isEmpty() && wordIds.isEmpty() && searchIds.isEmpty()) return
         app.scope.launch(Dispatchers.IO) {
             if (streakIds.isNotEmpty()) manager.updateAppWidget(streakIds, streak(app))
             if (wordIds.isNotEmpty()) manager.updateAppWidget(wordIds, word(app))
+            if (searchIds.isNotEmpty()) manager.updateAppWidget(searchIds, search(app))
         }
+    }
+
+    /**
+     * Asks the launcher to place a widget (Android shows its own "Add to home screen" prompt).
+     * Returns false when this launcher cannot do that, so the caller can say where to find the widget by hand.
+     */
+    fun requestPin(context: Context, provider: Class<out BaseWidgetProvider>): Boolean {
+        val manager = AppWidgetManager.getInstance(context)
+        if (!manager.isRequestPinAppWidgetSupported) return false
+        return manager.requestPinAppWidget(ComponentName(context, provider), null, null)
     }
 
     private fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(
         context, 1, Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN, "home").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+
+    private fun openSearch(context: Context): PendingIntent = PendingIntent.getActivity(
+        context, 3, Intent(context, MainActivity::class.java).putExtra(MainActivity.EXTRA_OPEN, "search").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
     private fun openWord(context: Context, word: String): PendingIntent = PendingIntent.getActivity(
@@ -95,6 +116,19 @@ object Widgets {
             setProgressBar(R.id.bar, goal.coerceAtLeast(1), count.coerceAtMost(goal), false)
             setTextViewText(R.id.line, line)
             setOnClickPendingIntent(R.id.root, openApp(context))
+        }
+    }
+
+    /** The search box: your guide on the right (so it matches your other widgets), and a tap anywhere opens Search. */
+    suspend fun search(context: Context): RemoteViews {
+        val app = context.applicationContext as EasyReadApp
+        val settings = app.settings.settings.first()
+        val guide = Characters.firstOrNull { it.id == settings.characterId } ?: Characters.first()
+        val density = context.resources.displayMetrics.density
+        return RemoteViews(context.packageName, R.layout.widget_search).apply {
+            setImageViewBitmap(R.id.guide, WidgetArt.portrait(context, guide, Mood.STEADY, (40 * density).toInt()))
+            setOnClickPendingIntent(R.id.root, openSearch(context))
+            setContentDescription(R.id.root, "Search a word")
         }
     }
 

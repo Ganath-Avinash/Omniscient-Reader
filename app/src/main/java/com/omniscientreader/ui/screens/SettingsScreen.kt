@@ -28,6 +28,11 @@ import com.omniscientreader.data.availableCharacters
 import com.omniscientreader.data.settings.AppSettings
 import com.omniscientreader.ui.components.*
 import com.omniscientreader.ui.theme.Ink
+import com.omniscientreader.widget.SearchWidgetProvider
+import com.omniscientreader.widget.StreakWidgetProvider
+import com.omniscientreader.widget.WordWidgetProvider
+import com.omniscientreader.widget.Widgets
+import android.widget.Toast
 
 /** Beta-only buttons, passed in so release builds simply do not show them. */
 class TestingActions(val onAddWord: () -> Unit, val onClear: () -> Unit, val onAddCoins: () -> Unit)
@@ -114,6 +119,31 @@ fun SettingsScreen(
                             Text("Your guide says hello when the app opens.", fontSize = 14.sp)
                         }
                         AccentSwitch(settings.openingScene, onCheckedChange = { onChange(settings.copy(openingScene = it)) })
+                    }
+                }
+            }
+
+            val widgetContext = LocalContext.current
+            fun pin(provider: Class<out com.omniscientreader.widget.BaseWidgetProvider>) {
+                if (!Widgets.requestPin(widgetContext, provider))
+                    Toast.makeText(widgetContext, "Your launcher can't add it from here. Touch and hold the home screen, tap Widgets, then find Easy Read.", Toast.LENGTH_LONG).show()
+            }
+            PanelCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    Text("Home screen widgets", fontSize = 20.sp, fontWeight = FontWeight.Black, modifier = Modifier.semantics { heading() })
+                    Text("Your streak, a new word each day, and a search box, right on your home screen", fontSize = 15.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { pin(StreakWidgetProvider::class.java) }, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Add the Streak widget", fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        AppIcon(IconKind.ChevronRight, size = 22.dp)
+                    }
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { pin(WordWidgetProvider::class.java) }, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Add the Word of the day widget", fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        AppIcon(IconKind.ChevronRight, size = 22.dp)
+                    }
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable(role = Role.Button) { pin(SearchWidgetProvider::class.java) }, verticalAlignment = Alignment.CenterVertically) {
+                        Text("Add the Search widget", fontSize = 17.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        AppIcon(IconKind.ChevronRight, size = 22.dp)
                     }
                 }
             }

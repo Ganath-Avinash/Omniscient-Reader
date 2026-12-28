@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.omniscientreader.data.dictionary.DictEntry
 import com.omniscientreader.data.dictionary.LookupResult
 import com.omniscientreader.data.progress.Reward
 import com.omniscientreader.data.shop.PaperStyle
@@ -41,7 +42,10 @@ import kotlin.math.sin
 /** What the popup shows. [Loading] exists so the paper can appear instantly while the lookup runs. */
 sealed interface PopupState {
     data object Loading : PopupState
-    data class Result(val result: LookupResult, val saved: Boolean = false, val known: Boolean = false, val reward: Reward? = null) : PopupState
+    data class Result(
+        val result: LookupResult, val saved: Boolean = false, val known: Boolean = false, val reward: Reward? = null,
+        val others: List<DictEntry> = emptyList(),      // the word's other parts of speech (search screen only)
+    ) : PopupState
 }
 
 internal fun PaperStyle.paperColor() = when (this) {   // paper is a physical object, so it looks the same in every theme
@@ -153,9 +157,17 @@ private fun ResultBody(
             Spacer(Modifier.height(6.dp))
             Text(e.partOfSpeech.uppercase(), color = Color(0xFFB23A1E), fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
             Text(e.meaning, color = PaperInk, fontSize = 18.sp, lineHeight = 25.sp)
+            Spacer(Modifier.height(8.dp))
             if (!e.example.isNullOrBlank()) {
-                Spacer(Modifier.height(8.dp))
                 Text("“${e.example}”", color = PaperInk.copy(alpha = 0.8f), fontSize = 15.sp, fontStyle = FontStyle.Italic, lineHeight = 21.sp)
+            } else {
+                // Not every dictionary entry has one, and we never make one up.
+                Text("No example sentence for this word in the dictionary.", color = PaperInk.copy(alpha = 0.7f), fontSize = 14.sp, lineHeight = 20.sp)
+            }
+            s.others.forEach { o ->
+                Spacer(Modifier.height(8.dp))
+                Text(o.partOfSpeech.uppercase(), color = Color(0xFFB23A1E), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+                Text(o.meaning, color = PaperInk.copy(alpha = 0.9f), fontSize = 15.sp, lineHeight = 21.sp)
             }
             Spacer(Modifier.height(16.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {

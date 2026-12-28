@@ -164,12 +164,13 @@ private fun Shell(app: EasyReadApp, settings: AppSettings, openRoute: String?, o
                     onGallery = { nav.navigate("gallery") },
                 )
             }
-            composable("home") { DashboardScreen(app, settings, onSettings = onChange, onOpenLevels = { nav.navigate("levels") }, onOpenShop = { goTab("shop") }, onOpenReader = { nav.navigate("reader") }) }
+            composable("home") { DashboardScreen(app, settings, onSettings = onChange, onOpenLevels = { nav.navigate("levels") }, onOpenShop = { goTab("shop") }, onOpenReader = { nav.navigate("reader") }, onOpenSearch = { nav.navigate("search") }) }
+            composable("search") { SearchScreen(app, settings, onBack = { nav.popBackStack() }) }
             composable("reader") { PanelReaderScreen(settings, onChange, onOpenGuide = { nav.navigate("howto") }, onBack = { nav.popBackStack() }) }
             composable("howto") { HowToUseScreen(onBack = { nav.popBackStack() }) }
             composable("levels") { LevelsScreen(app, onBack = { nav.popBackStack() }) }
             composable("shop") { ShopScreen(app, settings, onChange) }
-            composable("words") { WordsScreen(app, settings) }
+            composable("words") { WordsScreen(app, settings, onOpenSearch = { nav.navigate("search") }) }
             composable("streak") { StreakScreen(app) }
             composable("settings") { SettingsScreen(settings, onChange, unlockedIds = unlocked, onOpenReader = { nav.navigate("reader") }, onOpenAppearance = { nav.navigate("gallery") }, onOpenLicences = { nav.navigate("licenses") }, testing = testing) }
             composable("licenses") { LicensesScreen(onBack = { nav.popBackStack() }) }
