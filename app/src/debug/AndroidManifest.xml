@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Test builds only: scores the Panel Reader on the sample panels -->
+        <activity android:name=".debug.ReadingTestActivity" android:exported="false" />
+    </application>
+</manifest>

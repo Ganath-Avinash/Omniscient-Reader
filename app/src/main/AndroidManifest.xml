@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Panel Reader: the floating bubble, and one still picture of the screen when it is tapped -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!-- Google ML Kit asks for these so it can send usage statistics. Reading happens on the phone, so they are taken out:
+         without them the app cannot reach the internet at all, which is what the privacy policy promises. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <application
+        android:name=".EasyReadApp"
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:theme="@style/Theme.App">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- "Look up" in the text-selection menu of other apps -->
+        <activity
+            android:name=".ProcessTextActivity"
+            android:exported="true"
+            android:label="@string/lookup_label"
+            android:theme="@style/Theme.Popup"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+        <!-- Daily reminder: fires at the chosen time, and is set up again after a restart -->
+        <receiver android:name=".data.reminder.ReminderReceiver" android:exported="false" />
+        <receiver android:name=".data.reminder.BootReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+        <service android:name=".reader.PanelReaderService" android:exported="false" android:foregroundServiceType="mediaProjection" />
+        <activity
+            android:name=".reader.CaptureConsentActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Invisible"
+            android:excludeFromRecents="true"
+            android:taskAffinity="" />
+        <!-- The other half of ML Kit's statistics: with no sender registered, events are dropped instead of queued -->
+        <service android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" tools:node="remove" />
+        <service
+            android:name=".reader.PanelReaderTile"
+            android:exported="true"
+            android:icon="@drawable/ic_notification"
+            android:label="@string/reader_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

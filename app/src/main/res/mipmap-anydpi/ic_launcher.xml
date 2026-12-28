@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Luna's artwork, padded to the 108dp adaptive canvas so no launcher mask cuts it -->
+    <background android:drawable="@drawable/ic_launcher_art"/>
+    <foreground android:drawable="@android:color/transparent"/>
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome"/>
+</adaptive-icon>

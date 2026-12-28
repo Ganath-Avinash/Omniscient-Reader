@@ -1,0 +1,716 @@
+[
+ {
+  "file": "case000.webp",
+  "kind": "clean",
+  "text": "YOU SURE LIVED A DECADENT LIFE...",
+  "source": "IMG-20261228-WA0037.jpg"
+ },
+ {
+  "file": "case001.webp",
+  "kind": "clean",
+  "text": "THE OLD LADY IS FINE.",
+  "source": "Screenshot_20261228-190651.Brave.png"
+ },
+ {
+  "file": "case002.webp",
+  "kind": "clean",
+  "text": "DID SHE HAVE TO TURN INTO SANGAH WEARING THAT?",
+  "source": "Screenshot_20261228-190651.Brave.png"
+ },
+ {
+  "file": "case003.webp",
+  "kind": "clean",
+  "text": "SINCE WE DON'T HAVE MUCH TIME, LET'S GET RIGHT DOWN TO BUSINESS.",
+  "source": "Screenshot_20261228-190651.Brave.png"
+ },
+ {
+  "file": "case004.webp",
+  "kind": "clean",
+  "text": "WHAT ABOUT THE KING OF THE UNDERWORLD?",
+  "source": "Screenshot_20261228-190651.Brave.png"
+ },
+ {
+  "file": "case005.webp",
+  "kind": "art",
+  "text": "DAMN IT. I GUESS SHE'S NOT CHANGING BACK.",
+  "source": "Screenshot_20261228-190651.Brave.png"
+ },
+ {
+  "file": "case006.webp",
+  "kind": "sfx",
+  "text": "TURN",
+  "source": "Screenshot_20261228-190651.Brave.png"
+ },
+ {
+  "file": "case007.webp",
+  "kind": "clean",
+  "text": "THE KING IS DISPLEASED WITH YOUR SUDDEN VISIT.",
+  "source": "Screenshot_20261228-190657.Brave.png"
+ },
+ {
+  "file": "case008.webp",
+  "kind": "clean",
+  "text": "SO, I THINK IT'D BE BETTER IF YOU JUST TALKED TO ME TODAY.",
+  "source": "Screenshot_20261228-190657.Brave.png"
+ },
+ {
+  "file": "case009.webp",
+  "kind": "clean",
+  "text": "WELL, THERE'S NO WAY ONE OF THE MAJOR THREE GODS OF OLYMPUS WOULD TALK TO SOME INCARNATION.",
+  "source": "Screenshot_20261228-190657.Brave.png"
+ },
+ {
+  "file": "case010.webp",
+  "kind": "art",
+  "text": "I GUESS THIS WILL HAVE TO DO.",
+  "source": "Screenshot_20261228-190657.Brave.png"
+ },
+ {
+  "file": "case011.webp",
+  "kind": "clean",
+  "text": "DIONYSUS TOLD ME THE GIST OF IT...",
+  "source": "Screenshot_20261228-190700.Brave.png"
+ },
+ {
+  "file": "case012.webp",
+  "kind": "clean",
+  "text": "...BUT IT WOULDN'T HURT TO HEAR WHAT YOU WANT IN YOUR OWN WORDS.",
+  "source": "Screenshot_20261228-190700.Brave.png"
+ },
+ {
+  "file": "case013.webp",
+  "kind": "clean",
+  "text": "I DON'T KNOW IF YOU'VE HEARD, BUT I AM READY TO MAKE A DEAL.",
+  "source": "Screenshot_20261228-190707.Brave.png"
+ },
+ {
+  "file": "case014.webp",
+  "kind": "clean",
+  "text": "A SOUL...",
+  "source": "Screenshot_20261228-190710.Brave.png"
+ },
+ {
+  "file": "case015.webp",
+  "kind": "clean",
+  "text": "THIS REMINDS ME OF THE PAST.",
+  "source": "Screenshot_20261228-190710.Brave.png"
+ },
+ {
+  "file": "case016.webp",
+  "kind": "sfx",
+  "text": "CLANK",
+  "source": "Screenshot_20261228-190710.Brave.png"
+ },
+ {
+  "file": "case017.webp",
+  "kind": "clean",
+  "text": "SOULS DON'T EXIST IN THIS WORLD.",
+  "source": "Screenshot_20261228-190717.Brave.png"
+ },
+ {
+  "file": "case018.webp",
+  "kind": "sfx",
+  "text": "TWITCH",
+  "source": "Screenshot_20261228-190717.Brave.png"
+ },
+ {
+  "file": "case019.webp",
+  "kind": "clean",
+  "text": "THAT WOULD MAKE PLATO AND ARISTOTLE TURN IN THEIR GRAVES.",
+  "source": "Screenshot_20261228-190720.Brave.png"
+ },
+ {
+  "file": "case020.webp",
+  "kind": "art",
+  "text": "HOW CAN A GOD SAY SOMETHING LIKE THAT?",
+  "source": "Screenshot_20261228-190720.Brave.png"
+ },
+ {
+  "file": "case021.webp",
+  "kind": "clean",
+  "text": "THOSE TWO WOULDN'T BE IN THEIR GRAVES AS THEY BECAME CONSTELLATIONS.",
+  "source": "Screenshot_20261228-190720.Brave.png"
+ },
+ {
+  "file": "case022.webp",
+  "kind": "clean",
+  "text": "I'M NOT HERE TO EXCHANGE JOKES.",
+  "source": "Screenshot_20261228-190723.Brave.png"
+ },
+ {
+  "file": "case023.webp",
+  "kind": "clean",
+  "text": "NEITHER AM I.",
+  "source": "Screenshot_20261228-190723.Brave.png"
+ },
+ {
+  "file": "case024.webp",
+  "kind": "clean",
+  "text": "INCARNATION DOKJA KIM.",
+  "source": "Screenshot_20261228-190723.Brave.png"
+ },
+ {
+  "file": "case025.webp",
+  "kind": "clean",
+  "text": "THERE IS NO SUCH THING AS A SOUL.",
+  "source": "Screenshot_20261228-190723.Brave.png"
+ },
+ {
+  "file": "case026.webp",
+  "kind": "clean",
+  "text": "THAT IS JUST AN ILLUSION CREATED BY MAN WHO SO DESPERATELY WANT TO BELIEVE IN THEIR CONTINUED EXISTENCE.",
+  "source": "Screenshot_20261228-190726.Brave.png"
+ },
+ {
+  "file": "case027.webp",
+  "kind": "clean",
+  "text": "THEN WHAT ABOUT THE PEOPLE OF THE UNDERWORLD?",
+  "source": "Screenshot_20261228-190726.Brave.png"
+ },
+ {
+  "file": "case028.webp",
+  "kind": "clean",
+  "text": "ARE THEY NOT SOULS?",
+  "source": "Screenshot_20261228-190726.Brave.png"
+ },
+ {
+  "file": "case029.webp",
+  "kind": "clean",
+  "text": "THEY ARE LIKE THIS.",
+  "source": "Screenshot_20261228-190730.Brave.png"
+ },
+ {
+  "file": "case030.webp",
+  "kind": "clean",
+  "text": "THIS IS PREMIUM BEEF.",
+  "source": "Screenshot_20261228-190732.Brave.png"
+ },
+ {
+  "file": "case031.webp",
+  "kind": "clean",
+  "text": "WHY DON'T YOU TRY SOME?",
+  "source": "Screenshot_20261228-190732.Brave.png"
+ },
+ {
+  "file": "case032.webp",
+  "kind": "clean",
+  "text": "YES.",
+  "source": "Screenshot_20261228-190735.Brave.png"
+ },
+ {
+  "file": "case033.webp",
+  "kind": "clean",
+  "text": "I'M SORRY BUT I MUST.",
+  "source": "Screenshot_20261228-190735.Brave.png"
+ },
+ {
+  "file": "case034.webp",
+  "kind": "clean",
+  "text": "I'M SURE IT'S DELICIOUS.",
+  "source": "Screenshot_20261228-190735.Brave.png"
+ },
+ {
+  "file": "case035.webp",
+  "kind": "clean",
+  "text": "TWSA DESCRIBES HOW DELICIOUS IT IS OVER 12 PAGES.",
+  "source": "Screenshot_20261228-190735.Brave.png"
+ },
+ {
+  "file": "case036.webp",
+  "kind": "clean",
+  "text": "BUT AT THE VERY END...",
+  "source": "Screenshot_20261228-190737.Brave.png"
+ },
+ {
+  "file": "case037.webp",
+  "kind": "clean",
+  "text": "\"UNTIL HIS CURRENT ROUND ENDED, JUNGHYEOK HAD REGRETTED HAVING EATEN THE FOOD.\"",
+  "source": "Screenshot_20261228-190737.Brave.png"
+ },
+ {
+  "file": "case038.webp",
+  "kind": "clean",
+  "text": "WHOEVER EATS THE FOOD OF THE UNDERWORLD...",
+  "source": "Screenshot_20261228-190740.Brave.png"
+ },
+ {
+  "file": "case039.webp",
+  "kind": "clean",
+  "text": "CAN NEVER GO BACK TO THE WORLD OF THE LIVING.",
+  "source": "Screenshot_20261228-190740.Brave.png"
+ },
+ {
+  "file": "case040.webp",
+  "kind": "clean",
+  "text": "LIFE IN THE UNDERWORLD ISN'T AS BAD AS YOU THINK.",
+  "source": "Screenshot_20261228-190740.Brave.png"
+ },
+ {
+  "file": "case041.webp",
+  "kind": "sfx",
+  "text": "SMIRK",
+  "source": "Screenshot_20261228-190740.Brave.png"
+ },
+ {
+  "file": "case042.webp",
+  "kind": "clean",
+  "text": "YOU CAN VISIT THE LIVING REALM FREELY AS LONG AS YOU HAVE THE PERMISSION OF THE KING.",
+  "source": "Screenshot_20261228-190745.Brave.png"
+ },
+ {
+  "file": "case043.webp",
+  "kind": "clean",
+  "text": "IT WOULD BE LIKE BEING IN A PRIVATE MILITARY.",
+  "source": "Screenshot_20261228-190745.Brave.png"
+ },
+ {
+  "file": "case044.webp",
+  "kind": "clean",
+  "text": "BUT THE TIME I SERVED IN THE MILITARY WAS THE WORST I COULD EVER ASK FOR.",
+  "source": "Screenshot_20261228-190745.Brave.png"
+ },
+ {
+  "file": "case045.webp",
+  "kind": "clean",
+  "text": "REALLY? BUT THE MEN IN YOUR COUNTRY ALWAYS SAY...",
+  "source": "Screenshot_20261228-190745.Brave.png"
+ },
+ {
+  "file": "case046.webp",
+  "kind": "clean",
+  "text": "...\"MAYBE I SHOULD HAVE JUST STAYED IN THE ARMY.\"",
+  "source": "Screenshot_20261228-190748.Brave.png"
+ },
+ {
+  "file": "case047.webp",
+  "kind": "clean",
+  "text": "SO I THOUGHT IT WASN'T A BIG DEAL. I MUST HAVE BEEN MISTAKEN.",
+  "source": "Screenshot_20261228-190748.Brave.png"
+ },
+ {
+  "file": "case048.webp",
+  "kind": "clean",
+  "text": "YOU'LL BE TREATED BETTER THAN YOU COULD EVER IMAGINE.",
+  "source": "Screenshot_20261228-190751.Brave.png"
+ },
+ {
+  "file": "case049.webp",
+  "kind": "clean",
+  "text": "THE EXECUTIVE OFFICER WHO WANTED ME TO BECOME A SERGEANT SAID SOMETHING LIKE THAT TOO.",
+  "source": "Screenshot_20261228-190751.Brave.png"
+ },
+ {
+  "file": "case050.webp",
+  "kind": "clean",
+  "text": "I BET HE DIDN'T OFFER YOU A STEAK, DID HE?",
+  "source": "Screenshot_20261228-190751.Brave.png"
+ },
+ {
+  "file": "case051.webp",
+  "kind": "clean",
+  "text": "FOR EXAMPLE, THAT STEAK YOU HAVE BEFORE YOU...",
+  "source": "Screenshot_20261228-190753.Brave.png"
+ },
+ {
+  "file": "case052.webp",
+  "kind": "clean",
+  "text": "...WILL IMMEDIATELY MAKE YOU A SWORD MASTER.",
+  "source": "Screenshot_20261228-190756.Brave.png"
+ },
+ {
+  "file": "case053.webp",
+  "kind": "clean",
+  "text": "BUT YOU CAN ONLY BECOME A SWORD MASTER AFTER YEARS AND YEARS OF ARDUOUS TRAINING IN THE OTHER DIMENSIONS...",
+  "source": "Screenshot_20261228-190759.Brave.png"
+ },
+ {
+  "file": "case054.webp",
+  "kind": "clean",
+  "text": "AND THAT PASTA...",
+  "source": "Screenshot_20261228-190759.Brave.png"
+ },
+ {
+  "file": "case055.webp",
+  "kind": "clean",
+  "text": "THE SOUP? IT WILL MAKE YOU AN SSS-GRADE HUNTER.",
+  "source": "Screenshot_20261228-190802.Brave.png"
+ },
+ {
+  "file": "case056.webp",
+  "kind": "clean",
+  "text": "ARE YOU STILL GOING TO NOT EAT THEM?",
+  "source": "Screenshot_20261228-190802.Brave.png"
+ },
+ {
+  "file": "case057.webp",
+  "kind": "clean",
+  "text": "IF I TAKE A BITE OF THIS STEAK...",
+  "source": "Screenshot_20261228-190802.Brave.png"
+ },
+ {
+  "file": "case058.webp",
+  "kind": "clean",
+  "text": "...I'LL BECOME EVEN MORE POWERFUL THAN JUNGHYEOK IN AN INSTANT.",
+  "source": "Screenshot_20261228-190804.Brave.png"
+ },
+ {
+  "file": "case059.webp",
+  "kind": "sfx",
+  "text": "POKE",
+  "source": "Screenshot_20261228-190804.Brave.png"
+ },
+ {
+  "file": "case060.webp",
+  "kind": "clean",
+  "text": "I CANNOT BE WEAK.",
+  "source": "Screenshot_20261228-190808.Brave.png"
+ },
+ {
+  "file": "case061.webp",
+  "kind": "clean",
+  "text": "I MUST MASTER THE SWORD.",
+  "source": "Screenshot_20261228-190808.Brave.png"
+ },
+ {
+  "file": "case062.webp",
+  "kind": "clean",
+  "text": "I WILL WORK HARDER AND HARDER TO BECOME STRONGER.",
+  "source": "Screenshot_20261228-190808.Brave.png"
+ },
+ {
+  "file": "case063.webp",
+  "kind": "clean",
+  "text": "I-I DID IT!",
+  "source": "Screenshot_20261228-190808.Brave.png"
+ },
+ {
+  "file": "case064.webp",
+  "kind": "clean",
+  "text": "IS THIS...?",
+  "source": "Screenshot_20261228-190812.Brave.png"
+ },
+ {
+  "file": "case065.webp",
+  "kind": "clean",
+  "text": "YES. THIS LITTLE PIECE OF MEAT...",
+  "source": "Screenshot_20261228-190814.Brave.png"
+ },
+ {
+  "file": "case066.webp",
+  "kind": "clean",
+  "text": "...IS WHAT HUMANS BELIEVE TO BE THEIR SOUL.",
+  "source": "Screenshot_20261228-190814.Brave.png"
+ },
+ {
+  "file": "case067.webp",
+  "kind": "clean",
+  "text": "IT MUST BE THE MEMORIES OF SOMEONE WHO USED TO BE A SWORD MASTER.",
+  "source": "Screenshot_20261228-190816.Brave.png"
+ },
+ {
+  "file": "case068.webp",
+  "kind": "clean",
+  "text": "MEMORIES? NO.",
+  "source": "Screenshot_20261228-190816.Brave.png"
+ },
+ {
+  "file": "case069.webp",
+  "kind": "clean",
+  "text": "IT'S THE DISH THAT CONSTELLATIONS LOVE THE MOST.",
+  "source": "Screenshot_20261228-190821.Brave.png"
+ },
+ {
+  "file": "case070.webp",
+  "kind": "clean",
+  "text": "THOSE WHO DEVOUR STORIES AND ARE STORY FANATICS.",
+  "source": "Screenshot_20261228-190821.Brave.png"
+ },
+ {
+  "file": "case071.webp",
+  "kind": "clean",
+  "text": "THIS IS THE TRUE NATURE OF THE BEINGS YOU CALL CONSTELLATIONS.",
+  "source": "Screenshot_20261228-190823.Brave.png"
+ },
+ {
+  "file": "case072.webp",
+  "kind": "clean",
+  "text": "DEATH IS LIKE AN ENDING TO A STORY.",
+  "source": "Screenshot_20261228-190823.Brave.png"
+ },
+ {
+  "file": "case073.webp",
+  "kind": "clean",
+  "text": "JUST AS A SLAUGHTERED COW CANNOT BE REVIVED, DEAD PEOPLE CANNOT COME BACK TO LIFE...",
+  "source": "Screenshot_20261228-190823.Brave.png"
+ },
+ {
+  "file": "case074.webp",
+  "kind": "clean",
+  "text": "...BECAUSE THEIR STORY HAS ENDED.",
+  "source": "Screenshot_20261228-190826.Brave.png"
+ },
+ {
+  "file": "case075.webp",
+  "kind": "clean",
+  "text": "BUT I KNOW THERE ARE EXCEPTIONS.",
+  "source": "Screenshot_20261228-190826.Brave.png"
+ },
+ {
+  "file": "case076.webp",
+  "kind": "clean",
+  "text": "CAN YOU SWEAR ON THE STYX?",
+  "source": "Screenshot_20261228-190830.Brave.png"
+ },
+ {
+  "file": "case077.webp",
+  "kind": "sfx",
+  "text": "TWITCH",
+  "source": "Screenshot_20261228-190830.Brave.png"
+ },
+ {
+  "file": "case078.webp",
+  "kind": "clean",
+  "text": "THE GREEK GODS SWEAR ON THE STYX WHEN THEY MAKE A VOW.",
+  "source": "Screenshot_20261228-190830.Brave.png"
+ },
+ {
+  "file": "case079.webp",
+  "kind": "clean",
+  "text": "THE SOUL YOU REFER TO IS JUST A MISERABLE PILE OF STORIES.",
+  "source": "Screenshot_20261228-190832.Brave.png"
+ },
+ {
+  "file": "case080.webp",
+  "kind": "clean",
+  "text": "YES, AND THAT PILE OF STORIES IS WHAT I WANT.",
+  "source": "Screenshot_20261228-190832.Brave.png"
+ },
+ {
+  "file": "case081.webp",
+  "kind": "clean",
+  "text": "WHOEVER LOOKS BACK IN THE UNDERWORLD IS BOUND TO REGRET IT.",
+  "source": "Screenshot_20261228-190835.Brave.png"
+ },
+ {
+  "file": "case082.webp",
+  "kind": "clean",
+  "text": "YOU NEED TO LEARN TO COPE WITH SOMETHING THAT'S ALREADY PASSED BY.",
+  "source": "Screenshot_20261228-190835.Brave.png"
+ },
+ {
+  "file": "case083.webp",
+  "kind": "clean",
+  "text": "SO SHE'S GOING TO KEEP DENYING IT...",
+  "source": "Screenshot_20261228-190839.Brave.png"
+ },
+ {
+  "file": "case084.webp",
+  "kind": "clean",
+  "text": "MY QUEEN.",
+  "source": "Screenshot_20261228-190839.Brave.png"
+ },
+ {
+  "file": "case085.webp",
+  "kind": "clean",
+  "text": "TIME DOESN'T JUST MOVE FORWARD.",
+  "source": "Screenshot_20261228-190839.Brave.png"
+ },
+ {
+  "file": "case086.webp",
+  "kind": "clean",
+  "text": "I THOUGHT YOU'D KNOW THAT.",
+  "source": "Screenshot_20261228-190839.Brave.png"
+ },
+ {
+  "file": "case087.webp",
+  "kind": "clean",
+  "text": "LOOK. I CAN FEEL A CHILL RUNNING ALL THE WAY THROUGH MY SOUL.",
+  "source": "Screenshot_20261228-190846.Brave.png"
+ },
+ {
+  "file": "case088.webp",
+  "kind": "clean",
+  "text": "HOW CAN SHE DENY THE EXISTENCE OF SOULS WHEN I CAN FEEL IT?",
+  "source": "Screenshot_20261228-190846.Brave.png"
+ },
+ {
+  "file": "case089.webp",
+  "kind": "clean",
+  "text": "HAHA...",
+  "source": "Screenshot_20261228-190849.Brave.png"
+ },
+ {
+  "file": "case090.webp",
+  "kind": "clean",
+  "text": "THIS IS FUN.",
+  "source": "Screenshot_20261228-190849.Brave.png"
+ },
+ {
+  "file": "case091.webp",
+  "kind": "clean",
+  "text": "YOU REALLY ARE A SINGULARITY AS THE CHILDREN OF OLYMPUS TOLD ME.",
+  "source": "Screenshot_20261228-190849.Brave.png"
+ },
+ {
+  "file": "case092.webp",
+  "kind": "clean",
+  "text": "HER SMILE HAS CHANGED.",
+  "source": "Screenshot_20261228-190856.Brave.png"
+ },
+ {
+  "file": "case093.webp",
+  "kind": "clean",
+  "text": "I COULD END UP DYING NOW IF I MAKE THE SLIGHTEST MISTAKE.",
+  "source": "Screenshot_20261228-190856.Brave.png"
+ },
+ {
+  "file": "case094.webp",
+  "kind": "clean",
+  "text": "THAT'S NOT ALL I KNOW.",
+  "source": "Screenshot_20261228-190856.Brave.png"
+ },
+ {
+  "file": "case095.webp",
+  "kind": "clean",
+  "text": "I HAVE SEEN THE TITAN SOLDIERS THAT ARE BEING BUILT IN TARTARUS.",
+  "source": "Screenshot_20261228-190902.Brave.png"
+ },
+ {
+  "file": "case096.webp",
+  "kind": "clean",
+  "text": "IF YOU AGREE TO MAKE A DEAL WITH ME, I COULD HAVE THEM BUILT MUCH--",
+  "source": "Screenshot_20261228-190904.Brave.png"
+ },
+ {
+  "file": "case097.webp",
+  "kind": "clean",
+  "text": "I'M NOT INTERESTED.",
+  "source": "Screenshot_20261228-190904.Brave.png"
+ },
+ {
+  "file": "case098.webp",
+  "kind": "clean",
+  "text": "IT'S TRUE THAT GIGANTOMACHIA IS IMPORTANT...",
+  "source": "Screenshot_20261228-190904.Brave.png"
+ },
+ {
+  "file": "case099.webp",
+  "kind": "clean",
+  "text": "IF YOU TELL ME HOW YOU KNOW ALL OF THAT--",
+  "source": "Screenshot_20261228-190909.Brave.png"
+ },
+ {
+  "file": "case100.webp",
+  "kind": "clean",
+  "text": "I CAN'T DO THAT.",
+  "source": "Screenshot_20261228-190909.Brave.png"
+ },
+ {
+  "file": "case101.webp",
+  "kind": "clean",
+  "text": "TO BE HONEST, I DON'T EVEN THINK I CAN EXPLAIN IT PROPERLY.",
+  "source": "Screenshot_20261228-190909.Brave.png"
+ },
+ {
+  "file": "case102.webp",
+  "kind": "clean",
+  "text": "JUST AS I THOUGHT...",
+  "source": "Screenshot_20261228-190915.Brave.png"
+ },
+ {
+  "file": "case103.webp",
+  "kind": "clean",
+  "text": "[CONSTELLATION, PRISONER OF THE GOLDEN HEADBAND, CANNOT BELIEVE WHAT THEY ARE HEARING.]",
+  "source": "Screenshot_20261228-190919.Brave.png"
+ },
+ {
+  "file": "case104.webp",
+  "kind": "clean",
+  "text": "[CONSTELLATION, DEMONIC JUDGE OF FIRE, IS SURPRISED.]",
+  "source": "Screenshot_20261228-190919.Brave.png"
+ },
+ {
+  "file": "case105.webp",
+  "kind": "clean",
+  "text": "[CONSTELLATION, SCRIBE OF HEAVEN, CRITICIZES THE QUEEN'S INDISCRETION.]",
+  "source": "Screenshot_20261228-190919.Brave.png"
+ },
+ {
+  "file": "case106.webp",
+  "kind": "clean",
+  "text": "[CONSTELLATION, SECRETIVE PLOTTER, BEGINS TO PONDER.]",
+  "source": "Screenshot_20261228-190919.Brave.png"
+ },
+ {
+  "file": "case107.webp",
+  "kind": "clean",
+  "text": "WHY DON'T YOU BE QUIET SINCE YOU'RE ALL GUESTS HERE?",
+  "source": "Screenshot_20261228-190919.Brave.png"
+ },
+ {
+  "file": "case108.webp",
+  "kind": "sfx",
+  "text": "DING",
+  "source": "Screenshot_20261228-190919.Brave.png"
+ },
+ {
+  "file": "case109.webp",
+  "kind": "clean",
+  "text": "WHAT DID I JUST HEAR?",
+  "source": "Screenshot_20261228-190923.Brave.png"
+ },
+ {
+  "file": "case110.webp",
+  "kind": "clean",
+  "text": "WHAT...",
+  "source": "Screenshot_20261228-190923.Brave.png"
+ },
+ {
+  "file": "case111.webp",
+  "kind": "clean",
+  "text": "DID YOU JUST SAY?",
+  "source": "Screenshot_20261228-190923.Brave.png"
+ },
+ {
+  "file": "case112.webp",
+  "kind": "clean",
+  "text": "OH, IT'S NOTHING.",
+  "source": "Screenshot_20261228-190925.Brave.png"
+ },
+ {
+  "file": "case113.webp",
+  "kind": "clean",
+  "text": "ALTHOUGH I CAN'T PRONOUNCE IT,",
+  "source": "Screenshot_20261228-190930.Brave.png"
+ },
+ {
+  "file": "case114.webp",
+  "kind": "clean",
+  "text": "WHAT SHE JUST SAID WAS FILTERED TO ME.",
+  "source": "Screenshot_20261228-190930.Brave.png"
+ },
+ {
+  "file": "case115.webp",
+  "kind": "clean",
+  "text": "ALL INFORMATION THAT IS PERTINENT TO AN UNKNOWN SCENARIO IS FILTERED.",
+  "source": "Screenshot_20261228-190930.Brave.png"
+ },
+ {
+  "file": "case116.webp",
+  "kind": "clean",
+  "text": "BUT THAT DOESN'T APPLY TO THOSE WHO ALREADY HAVE THAT INFORMATION.",
+  "source": "Screenshot_20261228-190930.Brave.png"
+ },
+ {
+  "file": "case117.webp",
+  "kind": "clean",
+  "text": "WHAT IS GOING ON?",
+  "source": "Screenshot_20261228-190933.Brave.png"
+ },
+ {
+  "file": "case118.webp",
+  "kind": "clean",
+  "text": "THERE'S STILL INFORMATION I DON'T KNOW WHEN I'VE READ TWSA IN ITS ENTIRETY?",
+  "source": "Screenshot_20261228-190933.Brave.png"
+ }
+]
