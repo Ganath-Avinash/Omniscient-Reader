@@ -8,7 +8,7 @@ import org.junit.Test
 
 class PanelWordsTest {
     private val dict = setOf("constellation", "constellations", "slaughtered", "arduous", "singularity", "dionysus", "swear", "hunter", "grade",
-        "sang", "decadent", "smirk", "underworld", "self-made", "military", "gist", "soul", "souls", "dishes")
+        "cant", "wont", "raj", "sang", "decadent", "smirk", "underworld", "self-made", "military", "gist", "soul", "souls", "dishes")
     private val cleaner = WordCleaner { it in dict }
     private fun box(i: Int = 0) = PxBox(i * 100, 0, i * 100 + 80, 40)
     private fun read(vararg lines: String) =
@@ -33,6 +33,26 @@ class PanelWordsTest {
     @Test fun keepsAndRestoresApostrophes() {
         assertEquals(listOf("DON'T", "I'M", "SHE'S"), read("DON\u2019T IM SHE'S"))
         assertEquals(listOf("DON'T"), read("DONT"))
+    }
+    @Test fun aLostApostropheBeatsARareWordSpeltTheSame() {
+        assertEquals(listOf("CAN'T", "WON'T", "SHE'S", "HE'S"), read("CANT WONT SHES HES"))
+        assertEquals(listOf("ITS", "WELL", "ILL"), read("ITS WELL ILL"))
+    }
+    @Test fun dropsAClosingBracketReadAsJ() = assertEquals(listOf("MILITARY", "SOUL", "RAJ"), read("MILITARYJ SOULJ RAJ"))
+    @Test fun separatesAnIStuckOnAShortWord() = assertEquals(listOf("IF", "I", "SWEAR", "MEI", "AMI"), read("IFI SWEAR MEI AMI"))
+
+    private fun at(text: String, left: Int, top: Int, width: Int = 80) = RawWord(text, PxBox(left, top, left + width, top + 40))
+    private fun rows(vararg lines: List<RawWord>) = TextRows.join(lines.toList()).map { r -> r.map { it.text } }
+
+    @Test fun halvesOfOneRowAreJoinedInReadingOrder() {
+        assertEquals(listOf(listOf("THE", "HUNTER"), listOf("HAS", "A", "SOUL")),
+            rows(listOf(at("THE", 0, 0)), listOf(at("HAS", 0, 60), at("A", 100, 60), at("SOUL", 200, 60)), listOf(at("HUNTER", 100, 4))))
+        assertEquals(listOf(listOf("ONE", "TWO", "THREE")), rows(listOf(at("THREE", 200, 0)), listOf(at("ONE", 0, 0)), listOf(at("TWO", 100, 0))))
+    }
+    @Test fun separateBubblesAndRowsAreNotJoined() {
+        assertEquals(listOf(listOf("LEFT"), listOf("RIGHT")), rows(listOf(at("LEFT", 0, 0)), listOf(at("RIGHT", 200, 0))))
+        assertEquals(listOf(listOf("UPPER"), listOf("LOWER")), rows(listOf(at("UPPER", 0, 0)), listOf(at("LOWER", 90, 30))))
+        assertTrue(rows().isEmpty()); assertTrue(rows(emptyList()).isEmpty())
     }
     @Test fun dropsNoiseAndPlainNumbers() = assertEquals(listOf("GIST"), read("~~ .. 12 X qk GIST ;"))
     @Test fun shortensStretchedWords() = assertEquals(listOf("NO"), read("NOOOOO!!"))

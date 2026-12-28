@@ -48,11 +48,12 @@ object CommonWords {
         yesterday yet young pasta anyway anywhere everywhere nowhere hello goodbye bye stuff become used thought heard changed built visit
     """)
 
-    // An apostrophe is a tiny mark in comic lettering and often goes missing. Only forms that are not words themselves.
+    // An apostrophe is a tiny mark in comic lettering and often goes missing. "cant" and "wont" are in the dictionary, but
+    // nobody means those. Forms that are everyday words ("its", "well", "ill", "shell") are left alone.
     private val lostApostrophe = mapOf("dont" to "don't", "doesnt" to "doesn't", "didnt" to "didn't", "cant" to "can't", "isnt" to "isn't",
         "arent" to "aren't", "wasnt" to "wasn't", "werent" to "weren't", "wouldnt" to "wouldn't", "couldnt" to "couldn't",
         "shouldnt" to "shouldn't", "hasnt" to "hasn't", "havent" to "haven't", "hadnt" to "hadn't", "wont" to "won't", "aint" to "ain't",
-        "im" to "i'm", "ive" to "i've", "youre" to "you're", "youve" to "you've", "youll" to "you'll", "theyre" to "they're",
+        "shes" to "she's", "hes" to "he's", "im" to "i'm", "ive" to "i've", "youre" to "you're", "youve" to "you've", "youll" to "you'll", "theyre" to "they're",
         "theyll" to "they'll", "thats" to "that's", "theres" to "there's", "whats" to "what's", "itll" to "it'll", "itd" to "it'd")
 
     fun restoreApostrophe(key: String): String? = lostApostrophe[key]
@@ -111,8 +112,9 @@ class WordCleaner(private val inDictionary: (String) -> Boolean) {
             val repaired = bare.map { if (it in "1|!") one else LOOKALIKES[it] ?: it }.joinToString("")
             if (known(repaired.lowercase())) return listOf(word(repaired))
         }
-        if (key.isNotEmpty() && known(key)) return listOf(word(text))
+        // Before the dictionary check, or "CANT" would be explained as "cant".
         CommonWords.restoreApostrophe(key)?.let { return listOf(word(if (text == text.uppercase()) it.uppercase() else it)) }
+        if (key.isNotEmpty() && known(key)) return listOf(word(text))
 
         if (key.none { it.isLetter() }) return emptyList()
 
@@ -121,6 +123,10 @@ class WordCleaner(private val inDictionary: (String) -> Boolean) {
             val shorter = text.replace(STRETCHED, keep)
             if (shorter != text && known(shorter.lowercase())) return listOf(word(shorter))
         }
+        // A closing bracket is read as a J stuck to the last word.
+        if (key.length >= 4 && key.endsWith("j") && known(key.dropLast(1))) return listOf(word(text.dropLast(1)))
+        // Too short for the general split, which would also cut names such as MEI and AMI in two.
+        if (key in I_STUCK_ON) return listOf(word(text.dropLast(1)), word(text.takeLast(1)))
         split(text)?.let { parts -> return parts.map { word(it) } }
         return if (key.length <= 2) emptyList() else listOf(word(text, known = false))
     }
@@ -147,6 +153,7 @@ class WordCleaner(private val inDictionary: (String) -> Boolean) {
     private companion object {
         /** The only short words allowed when splitting: "ah" or "ha" would cut names in half. */
         val JOINERS = setOf("i", "of", "to", "in", "is", "it", "be", "we", "he", "my", "me", "us", "up", "on", "or", "so", "no", "do", "go", "at", "as", "by", "if", "an", "am")
+        val I_STUCK_ON = setOf("ifi", "asi", "doi")
         val EDGES = Regex("^[^A-Za-z]+|[^A-Za-z]+$")
         val BROKEN = Regex("[A-Za-z]-$")
         val BREAKS = Regex("[-/\u2026]+|\\.{2,}|[,.!?;:\"]+(?=[A-Za-z]{2})")
